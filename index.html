@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aulia's SVT X Fashion Store - Official SEVENTEEN Fashion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            background: white;
+            color: #667eea;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cart-icon {
+            background: white;
+            color: #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Categories */
+        .categories {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #667eea;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Products */
+        .products {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #f5576c;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: opacity 0.3s;
+        }
+
+        .add-to-cart:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: #667eea;
+            border-radius: 5px;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Member Badge */
+        .member-badge {
+            display: inline-block;
+            background: #f5576c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span>SVT</span> Aulia's Fashion Store
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Kategori</a></li>
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#about">Tentang</a></li>
+            </ul>
+            <div class="cart-icon" onclick="alert('Keranjang belanja: 0 item')">
+                🛒 Keranjang (0)
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>✨ Aulia's SVT X Fashion Store ✨</h1>
+        <p>Koleksi Fashion Eksklusif Terinspirasi SEVENTEEN</p>
+        <p>💎 Say the name, SEVENTEEN! 💎</p>
+        <button class="cta-button" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+            Belanja Sekarang
+        </button>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">Kategori Produk</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <h3>👕 T-Shirt & Hoodie</h3>
+                <p>Kaos dan hoodie premium</p>
+            </div>
+            <div class="category-card">
+                <h3>🧢 Aksesoris</h3>
+                <p>Topi, tas, dan lainnya</p>
+            </div>
+            <div class="category-card">
+                <h3>💿 Album & Lightstick</h3>
+                <p>Koleksi resmi SEVENTEEN</p>
+            </div>
+            <div class="category-card">
+                <h3>✨ Limited Edition</h3>
+                <p>Item eksklusif terbatas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <h2 class="section-title">Produk Terbaru</h2>
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">👕</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN "Shining Diamond" T-Shirt</h3>
+                    <div class="member-badge">S.COUPS COLLECTION</div>
+                    <p>T-shirt premium dengan desain eksklusif logo diamond SEVENTEEN. 100% cotton berkualitas tinggi.</p>
+                    <div class="product-price">Rp 185.000</div>
+                    <button class="add-to-cart" onclick="addToCart('SEVENTEEN T-Shirt')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">🧥</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Concert Hoodie</h3>
+                    <div class="member-badge">JEONGHAN STYLE</div>
+                    <p>Hoodie hangat dengan design konser "Be The Sun". Material premium dan nyaman.</p>
+                    <div class="product-price">Rp 325.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Concert Hoodie')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">🧢</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Official Cap</h3>
+                    <div class="member-badge">JOSHUA EDITION</div>
+                    <p>Topi baseball dengan logo SEVENTEEN bordir berkualitas. Adjustable strap.</p>
+                    <div class="product-price">Rp 145.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Official Cap')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">💿</div>
+                <div class="product-info">
+                    <h3>FML Album (Deluxe Version)</h3>
+                    <div class="member-badge">JUN PHOTOCARD</div>
+                    <p>Album FML edisi deluxe lengkap dengan photocard, poster, dan photobook eksklusif.</p>
+                    <div class="product-price">Rp 285.000</div>
+                    <button class="add-to-cart" onclick="addToCart('FML Album')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card">
+                <div class="product-image">🎤</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Lightstick Ver.3</h3>
+                    <div class="member-badge">HOSHI FAVORITE</div>
+                    <p>Official lightstick SEVENTEEN versi 3 dengan bluetooth connectivity. Garansi resmi.</p>
+                    <div class="product-price">Rp 625.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Lightstick Ver.3')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card">
+                <div class="product-image">🎒</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Mini Backpack</h3>
+                    <div class="member-badge">WONWOO PICK</div>
+                    <p>Tas ransel mini dengan desain modern. Perfect untuk daily use. Water resistant.</p>
+                    <div class="product-price">Rp 275.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Mini Backpack')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="product-card">
+                <div class="product-image">📱</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Phone Case</h3>
+                    <div class="member-badge">WOOZI DESIGN</div>
+                    <p>Case HP dengan design member SEVENTEEN. Tersedia untuk berbagai tipe HP. Anti-scratch.</p>
+                    <div class="product-price">Rp 95.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Phone Case')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="product-card">
+                <div class="product-image">🧣</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Scarf Limited</h3>
+                    <div class="member-badge">DK COLLECTION</div>
+                    <p>Syal premium dengan motif logo SEVENTEEN. Limited edition, soft material.</p>
+                    <div class="product-price">Rp 165.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Scarf Limited')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 9 -->
+            <div class="product-card">
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Socks Set</h3>
+                    <div class="member-badge">MINGYU STYLE</div>
+                    <p>Set 3 pasang kaos kaki dengan design member SEVENTEEN. Comfortable & trendy.</p>
+                    <div class="product-price">Rp 85.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Socks Set')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 10 -->
+            <div class="product-card">
+                <div class="product-image">📖</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Photobook "DREAM"</h3>
+                    <div class="member-badge">THE8 PHOTOS</div>
+                    <p>Photobook eksklusif berisi foto-foto behind the scene dan konsep shoot terbaru.</p>
+                    <div class="product-price">Rp 245.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Photobook DREAM')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 11 -->
+            <div class="product-card">
+                <div class="product-image">✨</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Keychain Set</h3>
+                    <div class="member-badge">SEUNGKWAN CUTE</div>
+                    <p>Set gantungan kunci acrylic dengan chibi character semua member. Super cute!</p>
+                    <div class="product-price">Rp 125.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Keychain Set')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+
+            <!-- Product 12 -->
+            <div class="product-card">
+                <div class="product-image">🌟</div>
+                <div class="product-info">
+                    <h3>SEVENTEEN Bracelet "Carat"</h3>
+                    <div class="member-badge">VERNON CHOICE</div>
+                    <p>Gelang eksklusif dengan charm logo SEVENTEEN dan tulisan CARAT. Stainless steel.</p>
+                    <div class="product-price">Rp 155.000</div>
+                    <button class="add-to-cart" onclick="addToCart('Bracelet Carat')">Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="categories" id="about">
+        <h2 class="section-title">Tentang Kami</h2>
+        <div style="text-align: center; max-width: 800px; margin: 0 auto; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px;">
+            <h3 style="margin-bottom: 1rem;">💎 Say the name, SEVENTEEN! 💎</h3>
+            <p style="margin-bottom: 1rem;">Aulia's SVT X Fashion Store adalah toko online terpercaya yang menyediakan berbagai koleksi fashion dan merchandise eksklusif SEVENTEEN. Kami adalah Carat yang ingin berbagi kecintaan pada SEVENTEEN melalui produk-produk berkualitas tinggi.</p>
+            <p style="margin-bottom: 1rem;">✨ Semua produk 100% original dan bergaransi ✨</p>
+            <p><strong>13 Members, 3 Units, 1 Team - SEVENTEEN</strong></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>Aulia's SVT X Fashion Store</h3>
+            <p>Your trusted SEVENTEEN merchandise store</p>
+            <p>© 2025 Aulia's SVT X Fashion Store. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" onclick="alert('Instagram: @auliassvtstore')">Instagram</a>
+                <a href="#" onclick="alert('Twitter: @auliassvtstore')">Twitter</a>
+                <a href="#" onclick="alert('WhatsApp: +62 812-3456-7890')">WhatsApp</a>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">💎 For Carats, By Carats 💎</p>
+        </div>
+    </footer>
+
+    <script>
+        let cartCount = 0;
+
+        function addToCart(productName) {
+            cartCount++;
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.textContent = `🛒 Keranjang (${cartCount})`;
+            
+            // Animation effect
+            cartIcon.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                cartIcon.style.transform = 'scale(1)';
+            }, 200);
+
+            alert(`✨ "${productName}" berhasil ditambahkan ke keranjang!\n\nTotal item: ${cartCount}\n\nSay the name, SEVENTEEN! 💎`);
+        }
+    </script>
+</body>
+</html>
